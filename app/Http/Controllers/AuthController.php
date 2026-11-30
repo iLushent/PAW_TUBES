@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\LoginRequest;
 
 class AuthController extends Controller
 {
@@ -12,22 +13,17 @@ class AuthController extends Controller
     {
         return view('auth.login');
     }
-
+    
     // Ini buat proses loginnya
-    public function login(Request $request)
+    public function login(LoginRequest $request)
     {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],],
-
-            ['email.required' => 'Email wajib diisi',
-            'email.email' => 'Email tidak valid',
-            'password.required' => 'Password harus diisi',
-        ]);
+        $credentials = $request->validated();
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
-            $tujuan = Auth::user()->isOwner() ? '/dashboard' : '/orders';
-            return redirect()->intended($tujuan);   
+            $request->session()->regenerate();
+
+            $tujuan = Auth::user()->isOwner() ? route('dashboard') : route('orders.index');
+            return redirect()->intended($tujuan);
         }
 
         return back()
