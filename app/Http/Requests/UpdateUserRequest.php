@@ -30,4 +30,18 @@ class UpdateUserRequest extends FormRequest
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
         ];
     }
+    public function messages(): array
+    {
+        return [
+            'name.required'      => 'Nama wajib diisi',
+            'name.max'           => 'Nama maksimal 100 karakter',
+            'email.required'     => 'Email wajib diisi',
+            'email.email'        => 'Format email tidak valid',
+            'email.max'          => 'Email maksimal 255 karakter',
+            'email.unique'       => 'Email sudah terdaftar',
+            'password.min'       => 'Password minimal 8 karakter',
+            'password.confirmed' => 'Konfirmasi password tidak cocok',
+        ];
+    }
+
 }

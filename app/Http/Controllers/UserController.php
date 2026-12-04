@@ -11,7 +11,7 @@ class UserController extends Controller
 {
     public function index(Request $request)
     {
-        $users = User::where('role', 'staf')
+        $users = User::where('role', 'staff')
             ->when($request->q, function ($query, $kata) {
                 $query->where(fn ($w) => $w
                     ->where('name', 'like', "%{$kata}%")
@@ -32,7 +32,7 @@ class UserController extends Controller
     public function store(StoreUserRequest $request)
     {
         $user = new User($request->validated());
-        $user->role = 'staf'; // di-set manual, bukan dari form
+        $user->role = 'staff'; // di-set manual, bukan dari form
         $user->save();
 
         return redirect()->route('users.index')->with('success', 'Akun staf berhasil dibuat.');
@@ -40,14 +40,14 @@ class UserController extends Controller
 
     public function edit(User $user)
     {
-        abort_if($user->role !== 'staf', 403);
+        abort_if($user->role !== 'staff', 403);
 
         return view('users.edit', compact('user'));
     }
 
     public function update(UpdateUserRequest $request, User $user)
     {
-        abort_if($user->role !== 'staf', 403);
+        abort_if($user->role !== 'staff', 403);
 
         $data = $request->validated();
         if (blank($data['password'] ?? null)) {
@@ -60,7 +60,7 @@ class UserController extends Controller
 
     public function destroy(User $user)
     {
-        abort_if($user->role !== 'staf', 403);
+        abort_if(! $user->isStaff(), 403);
         $user->delete();
 
         return redirect()->route('users.index')->with('success', 'Akun staf berhasil dihapus.');
