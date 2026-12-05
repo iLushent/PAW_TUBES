@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -23,3 +24,15 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
         Route::resource('users', UserController::class)->except('show');
     });
 });
+
+Route::middleware('auth')
+    ->controller(TransactionController::class)
+    ->prefix('transactions')
+    ->name('transactions.')
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/create', 'create')->name('create'); // harus di atas /{transaction}
+        Route::post('/', 'store')->name('store');
+        Route::get('/{transaction}', 'show')->name('show');
+        Route::patch('/{transaction}/status', 'updateStatus')->name('updateStatus');
+    });

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\TransactionStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -29,6 +30,7 @@ class Transaction extends Model
             'tax' => 'decimal:2',
             'total' => 'decimal:2',
             'paid_amount' => 'decimal:2',
+            'status' => TransactionStatus::class,
         ];
     }
 
@@ -61,4 +63,14 @@ class Transaction extends Model
     {
         return $this->hasMany(StockMovement::class);
     }
+
+    public static function generateCode(): string
+{
+    do {
+        $code = 'TRX-' . now()->format('YmdHis') . '-' . strtoupper(\Illuminate\Support\Str::random(4));
+    } while (self::where('code', $code)->exists());
+
+    return $code;
+}
+
 }
