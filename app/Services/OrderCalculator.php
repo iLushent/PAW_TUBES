@@ -2,6 +2,11 @@
 
 namespace App\Services;
 
+/**
+ * Perhitungan otomatis pesanan. Harga SELALU dari database (Product), bukan dari input user.
+ *
+ * Format baris masukan: product_id, product_name, price, cost_price, quantity
+ */
 class OrderCalculator
 {
     /**

@@ -2,8 +2,259 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    /* Poppins untuk teks & UI, Cormorant Garamond untuk judul (kesan butik eksklusif) */
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+
+    /* Burgundy / Wine: warna utama (sidebar, hero, tombol utama, header) */
+    --color-wine-50: #fbf5f4;
+    --color-wine-100: #f4e5e4;
+    --color-wine-200: #e9c9c8;
+    --color-wine-300: #d6a0a2;
+    --color-wine-400: #bc6c71;
+    --color-wine-500: #9c3a43;
+    --color-wine-600: #82202c;
+    --color-wine-700: #6a1625;
+    --color-wine-800: #53101d;
+    --color-wine-900: #3d0b15;
+    --color-wine-950: #290710;
+
+    /* Champagne Gold: aksen mewah (CTA, garis hias, badge peran, progres) */
+    --color-gold-50: #fcf8ee;
+    --color-gold-100: #F4F3E9;
+    --color-gold-200: #eddca8;
+    --color-gold-300: #e0c47b;
+    --color-gold-400: #d0ac56;
+    --color-gold-500: #b8903a;
+    --color-gold-600: #98722b;
+    --color-gold-700: #765720;
+
+    /* Ruby: kontras (badge keranjang, stok habis, pembatalan, bahaya) */
+    --color-ruby-50: #fef3f3;
+    --color-ruby-100: #fde4e4;
+    --color-ruby-200: #fbcaca;
+    --color-ruby-400: #ef6666;
+    --color-ruby-500: #dc3a3a;
+    --color-ruby-600: #c22232;
+    --color-ruby-700: #9f1a28;
+
+    /* Jade: hanya untuk status sukses (selesai, lunas) agar terbaca beda dari burgundy */
+    --color-jade-50: #f1f8f4;
+    --color-jade-100: #ddeee4;
+    --color-jade-200: #bbdfca;
+    --color-jade-400: #5B9D83;
+    --color-jade-500: #478E77;
+    --color-jade-600: #2f7d55;
+    --color-jade-700: #256545;
+    --color-jade-800: #1d4f37;
+
+    --color-cream: #FFF2F2;
+    --color-ivory: #fffdf8;
+    --color-ink: #2b1519;
+    --color-muted: #7a6361;
+
+    --shadow-luxe: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 18px 40px -18px rgb(61 11 21 / 0.35);
+}
+
+@layer base {
+    :root {
+        --lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 0L56 28L28 56L0 28Z' fill='none' stroke='%23d0ac56' stroke-opacity='.16' stroke-width='.8'/%3E%3Cpath d='M28 12L44 28L28 44L12 28Z' fill='none' stroke='%23d0ac56' stroke-opacity='.09' stroke-width='.8'/%3E%3Ccircle cx='28' cy='28' r='1.6' fill='%23d0ac56' fill-opacity='.28'/%3E%3C/svg%3E");
+    }
+    html {
+        scroll-behavior: smooth;
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    }
+    body {
+        background-color: var(--color-cream);
+        color: var(--color-ink);
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+    /* Cormorant memakai angka old-style secara bawaan; paksa angka lurus supaya harga/KPI mudah dibaca */
+    .font-display {
+        font-variant-numeric: lining-nums;
+        letter-spacing: 0.005em;
+    }
+    ::selection {
+        background: var(--color-gold-300);
+        color: var(--color-wine-900);
+    }
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    select:not(:disabled) {
+        cursor: pointer;
+    }
+}
+
+@layer components {
+    /* ---------- Tombol ---------- */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold tracking-wide
+               transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400
+               focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    .btn-primary {
+        @apply bg-gold-600 text-white shadow-sm shadow-wine-900/20 hover:bg-wine-800 hover:shadow-md hover:shadow-wine-900/25 active:scale-[0.99];
+    }
+    .btn-accent {
+        @apply bg-linear-to-b from-gold-300 to-gold-400 text-wine-900 shadow-sm shadow-gold-700/30
+               hover:from-gold-200 hover:to-gold-300 hover:shadow-md active:scale-[0.99];
+    }
+    .btn-soft {
+        @apply bg-wine-50 text-wine-800 ring-1 ring-inset ring-wine-100 hover:bg-wine-100;
+    }
+    .btn-danger {
+        @apply bg-ruby-600 text-white hover:bg-ruby-700;
+    }
+    .btn-ghost {
+        @apply border border-gold-300/80 bg-white/70 text-wine-800 hover:border-gold-400 hover:bg-gold-50;
+    }
+    .btn-outline-gold {
+        @apply border border-gold-300/70 bg-transparent text-gold-200 hover:border-gold-300 hover:bg-white/10;
+    }
+    .btn-sm {
+        @apply px-3.5 py-1.5 text-xs;
+    }
+    .btn-lg {
+        @apply px-8 py-3.5 text-sm uppercase tracking-[0.14em];
+    }
+
+    /* ---------- Kartu & Form ---------- */
+    .card {
+        @apply rounded-2xl border border-gold-200/70 bg-ivory shadow-xs;
+    }
+    .card-hover {
+        @apply transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-luxe;
+    }
+
+    .input {
+        @apply block w-full rounded-xl border border-wine-200/80 bg-white px-3.5 py-2.5 text-sm text-ink
+               placeholder:text-muted/60 focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-200
+               disabled:bg-wine-50 disabled:text-muted;
+    }
+    .label {
+        @apply mb-1.5 block text-sm font-medium text-ink;
+    }
+    .hint {
+        @apply mt-1 text-xs text-muted;
+    }
+    .field-error {
+        @apply mt-1 text-xs font-medium text-ruby-600;
+    }
+
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+    }
+
+    .th {
+        @apply px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.12em] text-wine-100;
+    }
+    .td {
+        @apply px-4 py-3.5 text-sm;
+    }
+
+    /* ---------- Elemen dekoratif butik ---------- */
+    .eyebrow {
+        @apply text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-600;
+    }
+    .eyebrow-light {
+        @apply text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-300;
+    }
+
+    /* Garis emas dengan titik berlian di tengah */
+    .ornament {
+        @apply flex items-center justify-center gap-3 text-gold-400;
+    }
+    .ornament::before {
+        content: '';
+        @apply h-px w-16 bg-linear-to-r from-transparent to-gold-400/70;
+    }
+    .ornament::after {
+        content: '';
+        @apply h-px w-16 bg-linear-to-l from-transparent to-gold-400/70;
+    }
+    .ornament > i {
+        @apply block size-1.5 rotate-45 bg-gold-400;
+    }
+
+    /* Pola kisi berlian (overlay ::before supaya tidak bentrok dengan gradient bg-* pada elemen yang sama) */
+    .pattern-lattice {
+        position: relative;
+        isolation: isolate;
+    }
+    .pattern-lattice::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image: var(--lattice);
+        background-size: 56px 56px;
+    }
+
+    /* Teks emas berkilau */
+    .text-gold-shine {
+        background-image: linear-gradient(100deg, var(--color-gold-200) 0%, var(--color-gold-400) 45%, var(--color-gold-200) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    /* Bingkai ganda emas */
+    .frame-gold {
+        @apply relative rounded-[1.75rem] border border-gold-300/70 p-2;
+    }
+    .frame-gold > .frame-gold-inner {
+        @apply rounded-[1.25rem] border border-gold-300/50;
+    }
+
+    /* Latar placeholder produk bermonogram */
+    .monogram-bg {
+        @apply relative isolate overflow-hidden bg-linear-to-br from-wine-800 via-wine-700 to-wine-900;
+    }
+    .monogram-bg::before {
+        content: '';
+        @apply absolute inset-0 -z-10 opacity-90;
+        background-image: var(--lattice);
+        background-size: 56px 56px;
+    }
+
+    .gold-hairline {
+        @apply h-px w-full bg-linear-to-r from-transparent via-gold-400/70 to-transparent;
+    }
+
+    /* Animasi masuk halus */
+    .fade-up {
+        animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .fade-up-2 { animation-delay: 0.12s; }
+    .fade-up-3 { animation-delay: 0.24s; }
+    .fade-up-4 { animation-delay: 0.36s; }
+}
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@utility animate-float-slow {
+    animation: float-slow 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fade-up, .animate-float-slow { animation: none !important; }
+}
+
+@media print {
+    .no-print { display: none !important; }
 }

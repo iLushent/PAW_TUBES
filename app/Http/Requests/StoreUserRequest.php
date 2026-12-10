@@ -2,45 +2,43 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
+use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 
 class StoreUserRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
         return $this->user()?->isOwner() ?? false;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
+    /** @return array<string, array<int, mixed>> */
     public function rules(): array
     {
         return [
-            'name'     => ['required', 'string', 'max:100'],
-            'email'    => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:150', 'unique:users,email'],
+            'phone' => ['nullable', 'regex:/^(\+62|62|0)8[0-9]{8,12}$/'],
+            'role' => ['required', Rule::in(array_keys(User::ROLES))],
+            'password' => ['required', Password::min(8)->letters()->numbers()],
         ];
     }
 
     public function messages(): array
     {
         return [
-            'name.required'      => 'Nama wajib diisi',
-            'email.required'     => 'Email wajib diisi',
-            'email.email'        => 'Format email tidak valid',
-            'email.unique'       => 'Email sudah terdaftar',
-            'password.required'  => 'Password wajib diisi',
-            'password.min'       => 'Password minimal 8 karakter',
-            'password.confirmed' => 'Konfirmasi password tidak cocok',
-            'name.max'           => 'Nama maksimal 100 karakter',
-            'email.max'          => 'Email maksimal 255 karakter',
+            'name.required' => 'Nama wajib diisi.',
+            'name.max' => 'Nama maksimal 100 karakter.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.max' => 'Email maksimal 150 karakter.',
+            'email.unique' => 'Email sudah terdaftar.',
+            'phone.regex' => 'Nomor telepon harus nomor Indonesia, contoh 081234567890.',
+            'role.required' => 'Role wajib dipilih.',
+            'role.in' => 'Role tidak valid.',
+            'password.required' => 'Password wajib diisi.',
         ];
     }
 }

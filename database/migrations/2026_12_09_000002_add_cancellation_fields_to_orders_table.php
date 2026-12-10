@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    /** Jejak pembatalan: siapa, kapan, dan alasannya. */
     public function up(): void
     {
         Schema::table('orders', function (Blueprint $table) {

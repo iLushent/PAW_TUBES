@@ -8,9 +8,20 @@ use App\Models\StockMovement;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * Semua perubahan stok lewat sini, dan setiap perubahan dicatat di stock_movements
+ * (buku mutasi stok). Wajib dipanggil di dalam DB::transaction().
+ */
 class StockService
 {
-    /** @return Collection<int, Product> */
+    /**
+     * Kunci baris produk lalu pastikan semuanya aktif dan stoknya cukup.
+     *
+     * @param  array<int, array{product_id:int, quantity:int}>  $lines
+     * @return Collection<int, Product> produk (terkunci) dengan key = id
+     *
+     * @throws ValidationException
+     */
     public function ensureAvailable(array $lines, string $errorKey = 'items', string $hint = ''): Collection
     {
         $products = Product::whereIn('id', collect($lines)->pluck('product_id'))
@@ -34,13 +45,31 @@ class StockService
         return $products;
     }
 
+    /**
+     * Kurangi stok sesuai baris pesanan (type "out").
+     *
+     * @param  array<int, array{product_id:int, quantity:int}>  $lines
+     */
     public function decrease(array $lines, Order $order, ?int $userId = null): void
     {
         foreach ($lines as $line) {
-            $this->move((int) $line['product_id'], -1 * (int) $line['quantity'], 'out', $order, $userId, 'Pesanan '.$order->code);
+            $this->move(
+                (int) $line['product_id'],
+                -1 * (int) $line['quantity'],
+                'out',
+                $order,
+                $userId,
+                'Pesanan '.$order->code,
+            );
         }
     }
 
+    /**
+     * Kembalikan stok dari item pesanan yang dibatalkan (type "in").
+     * Item yang produknya sudah dihapus (product_id null) dilewati.
+     *
+     * @param  iterable<\App\Models\OrderItem>  $items
+     */
     public function restore(iterable $items, Order $order, ?int $userId = null): void
     {
         foreach ($items as $item) {
@@ -48,7 +77,14 @@ class StockService
                 continue;
             }
 
-            $this->move((int) $item->product_id, (int) $item->quantity, 'in', $order, $userId, 'Pembatalan pesanan '.$order->code);
+            $this->move(
+                (int) $item->product_id,
+                (int) $item->quantity,
+                'in',
+                $order,
+                $userId,
+                'Pembatalan pesanan '.$order->code,
+            );
         }
     }
 

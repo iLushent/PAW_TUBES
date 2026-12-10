@@ -8,11 +8,18 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RoleMiddleware
 {
+    /**
+     * Pemakaian: ->middleware('role:admin,kasir')
+     */
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
-        if (! $request->user() || ! in_array($request->user()->role, $roles)) {
-            abort(403, 'Anda tidak punya akses ke halaman ini.');
+        $user = $request->user();
+
+        if (! $user) {
+            return redirect()->route('login');
         }
+
+        abort_unless(in_array($user->role, $roles, true), 403, 'Anda tidak memiliki akses ke halaman ini.');
 
         return $next($request);
     }
