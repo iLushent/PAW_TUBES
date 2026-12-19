@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Panel') · Pisang Ijo Makassar</title>
-    @include('partials.fonts')
     @include('partials.assets')
 </head>
 <body class="min-h-screen bg-cream font-sans antialiased">
@@ -25,7 +24,7 @@
 
 <div id="sidebar-overlay" data-sidebar-toggle class="fixed inset-0 z-30 hidden bg-wine-950/60 backdrop-blur-xs lg:hidden"></div>
 
-<aside id="sidebar" class=" fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-jade-500 p-4 transition-transform lg:translate-x-0">
+<aside id="sidebar" class=" fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-sidebar p-4 transition-transform lg:translate-x-0">
     <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-2 py-2">
         @include('partials.brand-mark', ['size' => 'size-11', 'tone' => 'light'])
         <span class="font-display text-xl font-bold leading-none text-gold-100">Pisang Ijo
@@ -44,7 +43,7 @@
                 @if ($active)
                     <span class="absolute inset-y-2 left-0 w-0.5 rounded-full bg-gold-400"></span>
                 @endif
-                <span class="{{ $active ? 'text-[#F5D98C]' : 'text-[#D8E8DD] group-hover:text-[#F5D98C]' }}"></span>@include('partials.panel-icon', ['name' => $item['icon']])</span>
+                    <span class="{{ $active ? 'text-[#F5D98C]' : 'text-[#D8E8DD] group-hover:text-[#F5D98C]' }}">@include('partials.panel-icon', ['name' => $item['icon']])</span>
                 {{ $item['label'] }}
             </a>
         @endforeach
@@ -55,9 +54,9 @@
         <a href="{{ route('profile.edit') }}" class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-[#F4F3E9] hover:bg-white/10 hover:text-white">@include('partials.panel-icon', ['name' => 'user', 'class' => 'h-[18px] w-[18px]'])Profil saya</a>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button class="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-medium text-ruby-400 hover:bg-white/5">@include('partials.panel-icon', ['name' => 'logout', 'class' => 'h-[18px] w-[18px]'])Keluar</button>
+            <button class="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-medium text-[#FFDADA] hover:bg-white/5">@include('partials.panel-icon', ['name' => 'logout', 'class' => 'h-[18px] w-[18px]'])Keluar</button>
         </form>
-        <p class="truncate px-3 pt-2 text-xs text-wine-300">{{ $user->name }}</p>
+        <p class="truncate px-3 pt-2 text-xs text-[#D8E8DD]">{{ $user->name }}</p>
     </div>
 </aside>
 
@@ -73,7 +72,7 @@
         <div class="mb-7 flex flex-wrap items-end justify-between gap-3">
             <div>
                 <p class="eyebrow hidden lg:block">Panel {{ $user->roleLabel() }}</p>
-                <h1 class="hidden font-display text-4xl font-bold text-wine-900 lg:block">@yield('heading', 'Panel')</h1>
+                <h1 class="hidden text-3xl font-semibold text-wine-900 lg:block">@yield('heading', 'Panel')</h1>
                 @hasSection('subheading')
                     <p class="mt-1 text-sm text-muted">@yield('subheading')</p>
                 @endif

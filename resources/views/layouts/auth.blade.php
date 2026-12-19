@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') · Pisang Ijo Makassar</title>
-    @include('partials.fonts')
     @include('partials.assets')
 </head>
 <body class="font-sans antialiased">

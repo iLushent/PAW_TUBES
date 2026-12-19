@@ -1,4 +1,8 @@
 @import 'tailwindcss';
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -7,8 +11,13 @@
 
 @theme {
     /* Poppins untuk teks & UI, Cormorant Garamond untuk judul (kesan butik eksklusif) */
+    /* --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif; */
+
+    /* Poppins untuk semua teks, termasuk judul */
     --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --color-sidebar: #1f6b4a;
 
     /* Burgundy / Wine: warna utama (sidebar, hero, tombol utama, header) */
     --color-wine-50: #fbf5f4;

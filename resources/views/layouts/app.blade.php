@@ -6,7 +6,6 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#3d0b15">
     <title>@yield('title', 'Pisang Ijo Makassar — PIM')</title>
-    @include('partials.fonts')
     @include('partials.assets')
 </head>
 <body class="flex min-h-screen flex-col antialiased">
