@@ -27,8 +27,20 @@
         <option value="habis" @selected($stock === 'habis')>Stok habis</option>
     </select>
 
+        <select name="urut" class="input sm:w-44">
+        <option value="">Urut: Terbaru</option>
+        <option value="nama" @selected(request('urut') === 'nama')>Urut: Nama</option>
+        <option value="harga" @selected(request('urut') === 'harga')>Urut: Harga</option>
+        <option value="stok" @selected(request('urut') === 'stok')>Urut: Stok</option>
+    </select>
+
+    <select name="arah" class="input sm:w-44">
+        <option value="desc">Besar ke kecil</option>
+        <option value="asc" @selected(request('arah') === 'asc')>Kecil ke besar</option>
+    </select>
+
     <button type="submit" class="btn btn-primary btn-sm">Filter</button>
-    @if ($keyword !== '' || request('kategori') || $stock)
+    @if ($keyword !== '' || request('kategori') || $stock || request('urut'))
         <a href="{{ route('admin.products.index') }}" class="btn btn-ghost btn-sm">Reset</a>
     @endif
 </form>

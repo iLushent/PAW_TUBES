@@ -20,7 +20,7 @@ class ProductController extends Controller
             ->when($request->filled('kategori'), fn ($q) => $q->where('category_id', (int) $request->query('kategori')))
             ->when($stock === 'menipis', fn ($q) => $q->where('stock', '>', 0)->where('stock', '<=', Product::LOW_STOCK))
             ->when($stock === 'habis', fn ($q) => $q->where('stock', '<=', 0))
-            ->latest('id')
+            ->orderBy(['nama' => 'name', 'harga' => 'price', 'stok' => 'stock'][$request->query('urut')] ?? 'id',$request->query('arah') === 'asc' ? 'asc' : 'desc')
             ->paginate(10)
             ->withQueryString();
 
