@@ -157,7 +157,7 @@
     @else
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-wine-100">
-                <thead class="bg-wine-800">
+                <thead class="bg-gold-600">
                     <tr>
                         <th class="th">#</th>
                         <th class="th">Nama Menu</th>
@@ -199,7 +199,7 @@
     @else
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-wine-100">
-                <thead class="bg-wine-800">
+                <thead class="bg-gold-600">
                     <tr>
                         <th class="th">Kode &amp; Tanggal</th>
                         <th class="th">Pelanggan</th>
@@ -253,7 +253,7 @@
 
     <div class="overflow-x-auto">
         <table class="min-w-full divide-y divide-wine-100">
-            <thead class="bg-wine-800">
+            <thead class="bg-gold-600">
                 <tr>
                     <th class="th">Produk</th>
                     <th class="th">Kategori</th>
