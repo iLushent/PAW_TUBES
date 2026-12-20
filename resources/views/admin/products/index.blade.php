@@ -68,8 +68,8 @@
                     <th scope="col" class="w-[11%] px-3 py-3 text-right">Modal (HPP)</th>
                     <th scope="col" class="w-[11%] px-3 py-3 text-right">Margin</th>
                     <th scope="col" class="w-[16%] px-3 py-3 text-right">Stok</th>
-                    <th scope="col" class="w-[10%] px-3 py-3 text-center">Etalase</th>
-                    <th scope="col" class="w-[13%] px-3 py-3 text-right">Aksi</th>
+                    <th scope="col" class="w-[10%] px-3 py-3 text-center">Kategori</th>
+                    <th scope="col" class="w-[13%] px-3 py-3 text-center">Aksi</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-wine-100">
@@ -85,7 +85,9 @@
                                 @endif
                                 <div class="min-w-0">
                                     <p class="truncate font-semibold text-ink" title="{{ $product->name }}">{{ $product->name }}</p>
-                                    <p class="truncate text-xs text-muted">{{ $product->category?->name ?? 'Tanpa kategori' }}</p>
+                                    @unless ($product->is_active)
+                                        <span class="badge mt-0.5 border border-wine-200 bg-wine-50 text-muted">Sembunyi</span>
+                                    @endunless
                                 </div>
                             </div>
                         </td>
@@ -98,12 +100,9 @@
                         <td class="px-3 py-3.5">
                             @include('admin.products._stock', ['product' => $product, 'max' => $maxStock])
                         </td>
-                        <td class="px-3 py-3.5 text-center">
-                            <span class="badge {{ $product->is_active ? 'bg-jade-100 text-jade-700' : 'border border-wine-200 bg-wine-50 text-muted' }}">
-                                {{ $product->is_active ? 'Tampil' : 'Sembunyi' }}
-                            </span>
+                        <td class="px-3 py-3.5 leading-snug text-ink">{{ $product->category?->name ?? 'Tanpa kategori' }}
                         </td>
-                        <td class="px-3 py-3.5 text-right">
+                        <td class="px-3 py-3.5 text-center">
                             <div class="inline-flex items-center gap-1.5">
                                 <a href="{{ route('admin.products.edit', $product) }}" aria-label="Ubah {{ $product->name }}"
                                    class="grid size-9 place-items-center rounded-lg border border-wine-200 bg-white text-wine-800 hover:bg-wine-50">
