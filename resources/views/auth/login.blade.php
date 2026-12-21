@@ -22,11 +22,54 @@
             </div>
 
             <div>
-                <label for="password" class="label">Password</label>
-                <input id="password" type="password" name="password" required
-                       placeholder="Masukkan password" class="input">
-                @error('password') <p class="field-error">{{ $message }}</p> @enderror
-            </div>
+    <label for="password" class="label">Password</label>
+
+    <div class="relative">
+        <input id="password" type="password" name="password" required
+               placeholder="Masukkan password"
+               class="input pr-12">
+
+        <button type="button"
+                id="togglePassword"
+                class="absolute inset-y-0 right-0 flex items-center px-3 text-muted hover:text-wine-800"
+                aria-label="Tampilkan password">
+            <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg"
+                 width="20" height="20" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+        </button>
+    </div>
+
+    @error('password') <p class="field-error">{{ $message }}</p> @enderror
+</div>
+
+<script>
+    document.getElementById('togglePassword').addEventListener('click', function () {
+        const password = document.getElementById('password');
+        const eyeIcon = document.getElementById('eyeIcon');
+
+        if (password.type === 'password') {
+            password.type = 'text';
+            this.setAttribute('aria-label', 'Sembunyikan password');
+            eyeIcon.innerHTML = `
+                <path d="M3 3l18 18"/>
+                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                <path d="M9.9 5.2A10.5 10.5 0 0 1 12 5c6.4 0 10 7 10 7a15.8 15.8 0 0 1-3 3.8"/>
+                <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.5 10.5 0 0 0 4-.8"/>
+            `;
+        } else {
+            password.type = 'password';
+            this.setAttribute('aria-label', 'Tampilkan password');
+            eyeIcon.innerHTML = `
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+            `;
+        }
+    });
+</script>
 
             <label class="flex items-center gap-2 text-xs text-muted">
                 <input type="checkbox" name="remember" class="rounded border-wine-300 text-wine-600 focus:ring-wine-500">
