@@ -83,15 +83,6 @@
             Belum punya akun pembeli?
             <a href="{{ route('register') }}" class="font-semibold text-wine-700 hover:underline">Daftar sekarang</a>
         </p>
-
-        <div class="mt-6 rounded-2xl border border-wine-200 bg-wine-50/80 p-3.5 text-xs text-muted">
-            <p class="font-semibold text-wine-900">Akun demo untuk pengujian:</p>
-            <ul class="mt-1.5 space-y-1 font-mono text-[11px]">
-                <li>Owner: owner@pisangijo.test · Owner1234</li>
-                <li>Staf: staf@pisangijo.test · Staf1234</li>
-                <li>Pembeli: pembeli@pisangijo.test · Pembeli1234</li>
-            </ul>
-        </div>
     </div>
 </div>
 @endsection
