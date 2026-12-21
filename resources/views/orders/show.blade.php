@@ -40,7 +40,7 @@
             <h2 class="border-b px-5 py-4 font-display text-lg font-bold">Rincian item</h2>
             <div class="overflow-x-auto">
                 <table class="w-full">
-                    <thead class="bg-gold-600"><tr><th class="th">Menu</th><th class="th text-right">Harga</th><th class="th text-right">Jumlah</th><th class="th text-right">Subtotal</th></tr></thead>
+                    <thead class="bg-wine-50 [&>tr>th]:text-muted"><tr><th class="th">Menu</th><th class="th text-right">Harga</th><th class="th text-right">Jumlah</th><th class="th text-right">Subtotal</th></tr></thead>
                     <tbody class="divide-y">
                         @foreach ($order->items as $item)
                             <tr>

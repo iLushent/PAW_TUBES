@@ -100,7 +100,7 @@
     <div class="card mt-5 overflow-hidden bg-white">
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-wine-100">
-                <thead class="bg-gold-600">
+                <thead class="bg-wine-50 [&>tr>th]:text-muted">
                     <tr>
                         <th class="th">Kode &amp; Waktu</th>
                         <th class="th">Pelanggan</th>

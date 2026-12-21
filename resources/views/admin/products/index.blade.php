@@ -61,7 +61,7 @@
     {{-- Tabel: layar md ke atas, tanpa scroll horizontal --}}
     <div class="card mt-5 hidden overflow-hidden bg-white md:block">
         <table class="w-full table-fixed text-sm">
-            <thead class="bg-wine-50 text-xs font-semibold text-muted">
+            <thead class="bg-[#f8eeee] text-xs font-semibold text-muted">
                 <tr>
                     <th scope="col" class="w-[26%] px-3 py-3 text-left">Produk</th>
                     <th scope="col" class="w-[13%] px-3 py-3 text-right">Harga jual</th>
