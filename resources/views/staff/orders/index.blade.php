@@ -134,9 +134,9 @@
                                 @rupiah($order->total)
                             </td>
                             <td class="td">
-                                <span class="badge {{ $order->isPaid() ? 'bg-wine-100 text-wine-800' : 'bg-ruby-100 text-ruby-700' }}">
-                                    {{ $order->paymentStatusLabel() }}
-                                </span>
+                                <span class="badge whitespace-nowrap {{ $order->isPaid() ? 'bg-wine-100 text-wine-800' : 'bg-ruby-100 text-ruby-700' }}">
+    {{ $order->paymentStatusLabel() }}
+</span>
                                 <p class="mt-0.5 text-[11px] text-muted">{{ $order->paymentMethodLabel() }}</p>
                             </td>
                             <td class="td">
