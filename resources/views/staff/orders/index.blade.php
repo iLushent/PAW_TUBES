@@ -100,15 +100,15 @@
     <div class="card mt-5 overflow-hidden bg-white">
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-wine-100">
-                <thead class="bg-wine-50 [&>tr>th]:text-muted">
+                 <thead class="bg-wine-50 text-xs font-semibold text-muted">
                     <tr>
-                        <th class="th">Kode &amp; Waktu</th>
-                        <th class="th">Pelanggan</th>
-                        <th class="th">Jadwal</th>
-                        <th class="th">Total</th>
-                        <th class="th">Pembayaran</th>
-                        <th class="th">Status</th>
-                        <th class="th text-right">Aksi Cepat</th>
+                        <th class="px-4 py-3 text-left">Kode &amp; Waktu</th>
+                        <th class="px-4 py-3 text-left">Pelanggan</th>
+                        <th class="px-4 py-3 text-left">Jadwal</th>
+                        <th class="px-4 py-3 text-left">Total</th>
+                        <th class="px-4 py-3 text-left">Pembayaran</th>
+                        <th class="px-4 py-3 text-left">Status</th>
+                        <th class="px-4 py-3 text-right">Aksi Cepat</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-wine-100">
